@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { listCommands, type CommandListItem } from '../services/list-commands';
 import { CommandItem } from './command-item';
 import type { ComputerListItemInterface } from '../services/list-computers';
+import { scrollbar } from './controlStyles';
 
 interface CommandHistoryInterface {
   computerId: string;
@@ -41,9 +42,8 @@ export const CommandHistory = ({computerId}: CommandHistoryInterface) => {
   }, [computerId, commands.length]);
 
   return <div 
-    ref={containerRef}
-    className="flex min-h-[300px] flex-1 overflow-y-auto px-4 py-6 sm:px-7 md:max-h-[max(390px,calc(100dvh-248px))]">
-    <div className="mx-auto w-full max-w-3xl">
+    className="flex flex-1 min-h-0 overflow-y-auto sm:px-7 w-full">
+    <div ref={containerRef} className={`mx-auto w-full flex flex-1 flex-col py-6 px-8 min-h-0 overflow-auto ${scrollbar}`}>
       {!commands.length && 
         <div className="mx-auto mt-8 max-w-sm text-center sm:mt-14">
           <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-tint text-accent">

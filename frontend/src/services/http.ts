@@ -39,8 +39,8 @@ class HTTP{
         this.client.defaults.headers.common['Authorization'] = `Token ${token}`;
     }
 
-    async get<T>(path:string): Promise<T>{
-        const response = await this.client.get<T>(path) 
+    async get<T>(path:string, queryParams?: Record<string, string|number|boolean>): Promise<T>{
+        const response = await this.client.get<T>(path, {params:queryParams}) 
         return response.data
     }
     post<T>(path:string, payload: unknown){

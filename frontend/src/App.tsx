@@ -7,8 +7,9 @@ import { ComputerDetailPage } from "./pages/computer-detail-page";
 
 const App = () => {
     const {isAdmin} = useAuth();
-    return <div className="min-h-dvh">
+    return <div className="h-screen w-screen overflow-hidden flex flex-col">
         <Header />
+        <div className="w-full h-[70px]"></div>
         <Routes>
             {!isAdmin &&
                 <Route path="/" element={<LoginPage />}/>

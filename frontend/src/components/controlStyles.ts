@@ -1,2 +1,3 @@
 export const buttonOutline = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3.5 text-sm font-bold hover:border-field hover:bg-soft'
 export const buttonSolid = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-forest px-4 text-sm font-bold text-white hover:bg-[#236349] disabled:cursor-not-allowed disabled:bg-highlight disabled:text-muted'
+export const scrollbar = "scrollbar-thin scrollbar-track-transparent scrollbar-thumb-forest"

@@ -44,10 +44,16 @@ export const ComputerDetailPage = () => {
     setIsDisplayDetail(prev => !prev);
   }
 
-  return <main className="mx-auto grid min-w-0 md:min-h-[calc(100dvh-73px)] md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-[400px_minmax(0,1fr)]">
+  return <main className="
+    grid flex-1 min-h-0 min-w-0
+    overflow-hidden
+    md:grid-cols-[300px_minmax(0,1fr)]
+    lg:grid-cols-[400px_minmax(0,1fr)]
+    md:grid-rows-[minmax(0,1fr)]
+  ">
     <Sidebar activeComputerId={computer.id} />
 
-    <section className="flex min-w-0 h-full flex-col bg-surface">
+    <section className="flex  flex-col bg-surface">
       <div className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-7">
         <div className="min-w-0 flex-1">
           <div className='flex gap-3 items-center'>
