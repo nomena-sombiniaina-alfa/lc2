@@ -4,11 +4,12 @@ from django.contrib.auth.models import User
 from api.serializers.register import RegisterSerializer
 from api.models import Computer
 from rest_framework.viewsets import GenericViewSet
-from rest_framework.mixins import CreateModelMixin
 
-class RegisterViewSet(CreateModelMixin, GenericViewSet):
+class RegisterViewSet(GenericViewSet):
 
-    def post(self, request):
+    def create(self, request):
+        if self.request.user and self.request.user.is_superuser:
+            return Response(status=403)
         serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         

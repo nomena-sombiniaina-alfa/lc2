@@ -4,7 +4,7 @@ from api.models import Computer
 class ComputerCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Computer
-        fields = ['hostname', 'installation_user', 'home_user', 'os', 'os_release', 'os_version', 'architectrure']
+        fields = ['hostname', 'installation_user', 'home_user', 'os', 'os_release', 'os_version', 'architecture']
 
 
 
