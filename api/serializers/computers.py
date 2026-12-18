@@ -25,4 +25,8 @@ class ComputerListSerializer(serializers.ModelSerializer):
     
     def get_new_responses(self, obj):
         return obj.command_set.filter(computer=obj, has_new_response=True).count()
-    
+
+class ComputerClientListSerializer(serializers.ModelSerializer):
+    class Meta:
+        fields = ['id']
+        model = Computer

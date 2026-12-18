@@ -5,10 +5,15 @@ class CommandCreateSerializer(serializers.Serializer):
     computer_id = serializers.UUIDField()
     script = serializers.CharField()
 
-class CommandListSerializer(serializers.ModelSerializer):
+class CommandListAdminSerializer(serializers.ModelSerializer):
     class Meta:
         model = Command
         fields = ['script', 'response', 'created_at', 'id', 'completed_at']
+
+class CommandListClientSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Command
+        fields = ['script', 'id']
 
 class CommandResponseSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField()
@@ -16,7 +21,6 @@ class CommandResponseSerializer(serializers.ModelSerializer):
         fields = ['id', 'response']
         model = Command
 
-class CommandPullerSerializer(serializers.ModelSerializer):
-    class Meta:
-        fields = ['id', 'script']
-        model = Command
+
+class CommandAdminListRequestSerializer(serializers.Serializer):
+    computer_id = serializers.UUIDField()
