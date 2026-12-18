@@ -1,0 +1,9 @@
+Django==6.1.4
+djangorestframework==3.18.3
+django-cors-headers==4.9.0
+
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+
+Faker==40.69.0
