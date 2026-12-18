@@ -1,0 +1,24 @@
+from rest_framework.response import Response
+from django.contrib.auth.models import User
+
+from api.serializers.register import RegisterSerializer
+from api.models import Computer
+from rest_framework.viewsets import GenericViewSet
+from rest_framework.mixins import CreateModelMixin
+
+class RegisterViewSet(CreateModelMixin, GenericViewSet):
+
+    def post(self, request):
+        serializer = RegisterSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        
+        data = serializer.validated_data
+        user = User.objects.create_user(
+            username=data["username"],
+            password=data["password"]
+        )
+        Computer.objects.create(owner=user, **data["computer"])
+
+        return Response(status=204)
+
+

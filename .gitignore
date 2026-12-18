@@ -1,0 +1,7 @@
+**/*fako*
+.env
+db.sqlite3
+**/node_modules
+**/__pycache__/
+.vscode
+**/migrations/

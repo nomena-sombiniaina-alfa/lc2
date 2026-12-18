@@ -1,0 +1,7 @@
+services:
+  debian:
+    build: .
+    container_name: debian-lab
+    volumes:
+      - ./:/app/data
+    command: sleep infinity
