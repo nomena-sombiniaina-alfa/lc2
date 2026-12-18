@@ -25,7 +25,7 @@ class ComputerViewSet(GenericViewSet):
     @action(methods=['get'], detail=True, url_path='commands')
     def list_commands(self, *args, **kwargs):
         computer = self.get_object()
-        commands = Command.objects.filter(computer=computer, completed_at__isnull=True)
+        commands = Command.objects.filter(computer=computer)
         commands.update(has_new_response=False)
         serializer = CommandListSerializer(commands, many=True)
         return Response(serializer.data)
