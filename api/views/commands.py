@@ -1,13 +1,13 @@
 from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from api.models import Command, Computer
+from api.models import Command, Computer, ComputerStatus
 from api.serializers import CommandCreateSerializer
 from api.serializers.commands import CommandAdminListRequestSerializer, CommandListAdminSerializer, CommandListClientSerializer, CommandResponseSerializer
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import GenericViewSet
 from rest_framework.decorators import action
-
+from django.db import transaction
 class CommandViewSet(GenericViewSet):
     permission_classes = [IsAuthenticated]
 
@@ -34,7 +34,7 @@ class CommandViewSet(GenericViewSet):
 
             serializer = CommandListAdminSerializer(queryset, many=True)
         else:
-            Computer.objects.filter(owner=self.request.user).update(status='online')
+            Computer.objects.filter(owner=self.request.user).update(status=ComputerStatus.ONLINE, last_seen=timezone.now())
             queryset.update(is_read = True)
 
             serializer = CommandListClientSerializer(queryset, many=True)
@@ -53,8 +53,7 @@ class CommandViewSet(GenericViewSet):
         script = data["script"]
 
         computer = get_object_or_404(Computer, id=computer_id)
-        command = Command(computer=computer, script=script)
-        command.save()
+        Command.objects.create(computer=computer, script=script)
         return Response(status=204)
 
     @action(methods=['patch'], url_name='/', detail=False)
@@ -77,8 +76,10 @@ class CommandViewSet(GenericViewSet):
             command.response = responses[command.id]
             command.completed_at = now
             command.has_new_response = True
-        Command.objects.bulk_update(commands, ['response', 'completed_at', 'has_new_response'])
 
+        with transaction.atomic():
+            Command.objects.bulk_update(commands, ['response', 'completed_at', 'has_new_response'])
+            Computer.objects.filter(owner=self.request.user).update(last_seen=timezone.now(), status=ComputerStatus.ONLINE)
         return Response(status=200)
 
 

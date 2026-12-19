@@ -7,11 +7,15 @@ from django.http import HttpResponse
 from api.serializers.setup import SetupSerializer
 from rest_framework.viewsets import GenericViewSet
 from rest_framework.mixins import ListModelMixin
-
+from rest_framework.permissions import IsAuthenticated
 
 
 class SetupViewSet(ListModelMixin, GenericViewSet):
+    permission_classes = [IsAuthenticated]
+
     def list(self, *args, **kwargs):
+        if self.request.user.is_superuser:
+            return Response(status=403)
         serializer = SetupSerializer(data = self.request.query_params)
         serializer.is_valid(raise_exception=True)
         target = serializer.validated_data['target']
