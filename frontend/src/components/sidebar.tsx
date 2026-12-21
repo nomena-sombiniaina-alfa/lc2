@@ -4,6 +4,7 @@ import { buttonOutline, scrollbar } from './controlStyles'
 import { type ComputerListItemInterface, listComputers } from '../services/list-computers'
 import { useQuery } from '@tanstack/react-query'
 import { ComputerSidebarItem } from './computer-sidebar-item'
+import { filterDeletedComputer } from '../services/delete-computer'
 
 type SideBarProps = {
   activeComputerId: string
@@ -36,7 +37,7 @@ export const Sidebar = ({activeComputerId}: SideBarProps) => {
       </h2>
 
       <ul className={`mt-3 flex flex-1 min-h-0 flex-col gap-1 overflow-y-auto ${scrollbar}`}>
-        {computers.map(computer => (
+        {filterDeletedComputer(computers).map(computer => (
           <ComputerSidebarItem
             key={computer.id}
             computer={computer}

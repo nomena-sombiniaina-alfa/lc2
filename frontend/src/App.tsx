@@ -1,4 +1,4 @@
-import { Route, Routes} from "react-router";
+import { Navigate, Route, Routes} from "react-router";
 import {LoginPage} from "./pages/login-page";
 import {Header} from "./components/header";
 import { useAuth } from "./context/auth-context";
@@ -18,6 +18,7 @@ const App = () => {
                 <Route path="/" element={<ComputerListPage />} />
                 <Route path="/computer/:id" element={<ComputerDetailPage />} />
             </>}
+            <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
     </div>
 }

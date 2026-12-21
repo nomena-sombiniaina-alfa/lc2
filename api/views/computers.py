@@ -4,7 +4,6 @@ from rest_framework.viewsets import GenericViewSet
 from api.models import Computer, Command
 from api.permissions import IsSuperUser
 from api.serializers.computers import ComputerDetailSerializer, ComputerListSerializer
-from rest_framework.decorators import action
 
 
 class ComputerViewSet(GenericViewSet):
@@ -19,3 +18,9 @@ class ComputerViewSet(GenericViewSet):
     def list(self, *args, **kwargs):
         serializer = ComputerListSerializer(self.queryset, many=True)
         return Response(serializer.data)
+
+    def destroy(self, *args, **kwargs):
+        computer = self.get_object()
+        computer.is_deleted = True
+        computer.save()
+        return Response(status=204)

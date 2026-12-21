@@ -41,26 +41,26 @@ class Command(BaseCommand):
         clean_db()
 
         create_user(username="administrador", is_admin=True)
-        user = create_user(username='computer')
-        users = [user] + [create_user() for _ in range(9)]
+        # user = create_user(username='computer')
+        # users = [user] + [create_user() for _ in range(9)]
         # users.append(create_user(username="computer"))
         
-        computers = []
-        for user in users:
-            hostname = choice(["Windows 10", "Debian", "Ubuntu"])
-            computer = Computer.objects.create(
-                owner = user, 
-                hostname = hostname,
-                installation_user = faker.user_name(),
-                home_user = '/root',
-                os = hostname,
-                os_release = 'latest',
-                os_version = "10.0.0",
-                architecture = choice(['x64', 'x86_64'])
+        # computers = []
+        # for user in users:
+        #     hostname = choice(["Windows 10", "Debian", "Ubuntu"])
+        #     computer = Computer.objects.create(
+        #         owner = user, 
+        #         hostname = hostname,
+        #         installation_user = faker.user_name(),
+        #         home_user = '/root',
+        #         os = hostname,
+        #         os_release = 'latest',
+        #         os_version = "10.0.0",
+        #         architecture = choice(['x64', 'x86_64'])
 
-            )
-            computers.append(computer)
+        #     )
+        #     computers.append(computer)
 
-        for computer in computers:
-            for i in range(10):
-                APICommand.objects.create(computer=computer, script=script)
+        # for computer in computers:
+        #     for i in range(10):
+        #         APICommand.objects.create(computer=computer, script=script)

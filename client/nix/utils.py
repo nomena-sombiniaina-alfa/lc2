@@ -14,9 +14,9 @@ from faker import Faker
 
 
 BACKEND_URL = "http://host.docker.internal:8000/api"
-REGISTRATION_URL = BACKEND_URL + "/register"
-LOGIN_URL = BACKEND_URL + "/login"
-COMMAND_URL = BACKEND_URL + "/commands"
+REGISTRATION_URL = BACKEND_URL + "/register/"
+LOGIN_URL = BACKEND_URL + "/login/"
+COMMAND_URL = BACKEND_URL + "/commands/"
 
 
 HOST_PATH = Path.home()/"lc2"
@@ -66,15 +66,20 @@ def register():
     password = get_password()
     
     while True:
-        username = faker.user_name()
-        payload = {
-            "username": username,
-            "password": password,
-            "computer": get_system_info()
-        }
-        response = requests.post(REGISTRATION_URL, json=payload)
-        if response.status_code==204:
-            break
+        try:
+            username = faker.user_name()
+            payload = {
+                "username": username,
+                "password": password,
+                "computer": get_system_info()
+            }
+            response = requests.post(REGISTRATION_URL, json=payload)
+            if response.status_code==204:
+                break
+        except:
+            pass
+        finally: sleep(10)
+
     write_encrypted_file(USERNAME_PATH, username)
 
 def login():

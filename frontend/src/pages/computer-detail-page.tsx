@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import Icon from '../components/Icon'
 import { buttonOutline } from '../components/controlStyles'
-import { useParams } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
+import { useNavigate, useParams } from 'react-router'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { retrieveComputer, type ComputerDetailInterface } from '../services/retrieve-computer'
 import {Sidebar} from '../components/sidebar'
 import CommandSender from '../components/command-sender'
 import { CommandHistory } from '../components/command-history'
 import { MachineIcon } from '../components/machine-icon'
+import { deleteComputer } from '../services/delete-computer'
+import { listComputers, type ComputerListItemInterface } from '../services/list-computers'
+import { queryClient } from '../queryclient'
 
 interface ComputerInfoInterface {
   "Last seen": string,
@@ -34,10 +37,24 @@ const displayInfo = (
 
 export const ComputerDetailPage = () => {
   const {id=''} = useParams<{id: string}>();
+  const navigate = useNavigate();
+
   const {data: computer={} as ComputerDetailInterface} = useQuery<ComputerDetailInterface>({
     queryKey: ['computer', id],
     queryFn: () => retrieveComputer(id)
   });
+  
+  
+  const {mutate} = useMutation({
+    mutationFn: async () => {
+      deleteComputer({id: computer.id});  
+    },
+    onSuccess: () => {
+      queryClient.setQueryData<ComputerListItemInterface[]>(['computers'], old => 
+        old?.map(item => {if (item.id ===computer.id ) computer.isDeleted=true;  return item})
+      )
+    }
+  })
   
   const [isDisplayDetail, setIsDisplayDetail] = useState<boolean>(false);
   const toggleDisplayDetail = () => {
@@ -74,13 +91,22 @@ export const ComputerDetailPage = () => {
             Computer Detail
           </span>
         </button>
+        {computer.isDeleted?
+          <span className="rounded-full bg-red-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-red-500">
+            Deleted
+          </span>
+        :
+          <button type="button" className={buttonOutline} onClick={() => mutate()}>
+            <Icon name="trash" size={18} color="red"/>
+          </button>
+        }
       </div>
       {isDisplayDetail && 
         <div id="employee-details" className="border-b border-line bg-paper px-4 py-4 sm:px-7">
           <dl className="grid gap-3 text-sm sm:grid-cols-2 xl:grid-cols-4">
             {Object.entries(displayInfo(computer))
-              .map(([key, value]) => 
-                <div className="min-w-0">
+              .map(([key, value], index) => 
+                <div key={index} className="min-w-0">
                   <dt className="font-bold">
                     {key}
                   </dt>
@@ -93,8 +119,8 @@ export const ComputerDetailPage = () => {
           </dl>
         </div>
       }
-      <CommandHistory computerId={id}/>
-      <CommandSender computerId={id} />
+      <CommandHistory computer={computer}/>
+      {!computer.isDeleted && <CommandSender computerId={id} /> }
     </section>
   </main>
 }

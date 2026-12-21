@@ -20,7 +20,7 @@ class ComputerListSerializer(serializers.ModelSerializer):
     new_responses = serializers.SerializerMethodField()
 
     class Meta:
-        fields = ['id', 'hostname', 'status', 'os', 'last_seen', 'owner', 'new_responses']
+        fields = ['id', 'hostname', 'status', 'os', 'last_seen', 'owner', 'new_responses', 'is_deleted']
         model = Computer
     
     def get_new_responses(self, obj):

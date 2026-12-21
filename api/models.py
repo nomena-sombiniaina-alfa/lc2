@@ -22,6 +22,7 @@ class Computer(models.Model):
     os_release = models.CharField()
     os_version = models.CharField()
     architecture = models.CharField()
+    is_deleted = models.BooleanField(default=False)
 
     def save(self, *args, **kwargs)-> None:
         if not self.id:

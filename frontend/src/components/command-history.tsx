@@ -5,17 +5,18 @@ import { listCommands, type CommandListItem } from '../services/list-commands';
 import { CommandItem } from './command-item';
 import type { ComputerListItemInterface } from '../services/list-computers';
 import { scrollbar } from './controlStyles';
+import type { ComputerDetailInterface } from '../services/retrieve-computer';
 
 interface CommandHistoryInterface {
-  computerId: string;
+  computer: ComputerDetailInterface
 }
-export const CommandHistory = ({computerId}: CommandHistoryInterface) => {
+export const CommandHistory = ({computer}: CommandHistoryInterface) => {
   const queryclient = useQueryClient();
   const {data: commands = []} = useQuery<CommandListItem[]>({
-    queryKey: ["commands", computerId],
+    queryKey: ["commands", computer.id],
     queryFn: async () => {
-      const computers = await listCommands(computerId);
-      queryclient.setQueriesData<ComputerListItemInterface[]>({queryKey: ['computers']}, old => old?.map(computer => {if(computer.id === computerId) computer.newResponses=0; return computer}))
+      const computers = await listCommands(computer.id);
+      queryclient.setQueriesData<ComputerListItemInterface[]>({queryKey: ['computers']}, old => old?.map(computer => {if(computer.id === computer.id) computer.newResponses=0; return computer}))
       return computers
     },
   });
@@ -39,12 +40,12 @@ export const CommandHistory = ({computerId}: CommandHistoryInterface) => {
         behavior: 'smooth',
       });
     });
-  }, [computerId, commands.length]);
+  }, [computer.id, commands.length]);
 
   return <div 
     className="flex flex-1 min-h-0 overflow-y-auto sm:px-7 w-full">
     <div ref={containerRef} className={`mx-auto w-full flex flex-1 flex-col py-6 px-8 min-h-0 overflow-auto ${scrollbar}`}>
-      {!commands.length && 
+      {!commands.length && !computer.isDeleted && 
         <div className="mx-auto mt-8 max-w-sm text-center sm:mt-14">
           <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-tint text-accent">
             <Icon name="message" size={26} />
@@ -58,6 +59,7 @@ export const CommandHistory = ({computerId}: CommandHistoryInterface) => {
         </div>
       }
       {commands.map(command => <CommandItem key={command.id} command={command} />)}
+      {computer.isDeleted && <span>Computer deleted</span>}
     </div>
   </div>
 }

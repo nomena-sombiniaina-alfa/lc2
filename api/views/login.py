@@ -3,6 +3,8 @@ from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 from rest_framework.permissions import AllowAny
 from api.serializers.login import LoginSerializer
+from rest_framework.decorators import action
+
 
 class LoginViewSet(GenericViewSet):
     queryset = Token.objects.all()
@@ -22,3 +24,4 @@ class LoginViewSet(GenericViewSet):
             "token": token.key,
             "is_superuser": user.is_superuser,
         })
+

@@ -2,22 +2,35 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'DM Sans', sans-serif;
+--font-sans: 'DM Sans', sans-serif;
   --font-display: 'Manrope', sans-serif;
-  --color-ink: #152921;
-  --color-muted: #52645c;
-  --color-forest: #174c38;
-  --color-paper: #f7f8f5;
-  --color-line: #e2e9e2;
-  --color-surface: #fff;
-  --color-tint: #e8f0e6;
-  --color-soft: #f0f4ee;
-  --color-highlight: #dfece0;
-  --color-accent: #216246;
-  --color-field: #a9bcaf;
+  --color-ink: #17212B;
+  --color-muted: #536171;
 
-  --color-danger: #B94D4D;
-  --color-warning: #C4933D;
+  --color-forest: #315D80;
+  --color-paper: #F4F5F7;
+  --color-line: #E1E5EA;
+  --color-surface: #FFFFFF;
+
+  --color-tint: #E8EEF3;
+  --color-soft: #F0F2F5;
+  --color-highlight: #DCE6EF;
+
+  --color-accent: #315D80;
+  --color-field: #AAB8C6;
+  
+  /* Light theme - neutral / slate */
+  --color-info: #3979B8;
+  --color-purple: #7956A8;
+  --color-teal: #278B87;
+  --color-orange: #C87935;
+  --color-pink: #BB628B;
+  --color-slate: #718096;
+
+  /* Semantic colors */
+  --color-danger: #D95B6A;
+  --color-warning: #D6A13F;
+  --color-success: #3D9B68;
 }
 
 @layer base {
@@ -40,8 +53,16 @@
     --color-accent: #a4e0b9;
     --color-field: #708c7d;
 
-    --color-danger: #B94D4D;
-    --color-warning: #C4933D;
+    --color-info: #75B5F0;
+    --color-purple: #B69AE8;
+    --color-teal: #68C9C1;
+    --color-orange: #EBA66B;
+    --color-pink: #E49AB9;
+    --color-slate: #A5B2C2;
+
+    --color-danger: #FF8490;
+    --color-warning: #F5C36A;
+    --color-success: #75D69A;
   }
 
   body { @apply bg-paper text-ink; }

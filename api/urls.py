@@ -28,6 +28,11 @@ api_router.register(
     viewset=apiview.RegisterViewSet,
     basename='register',
 )
+api_router.register(
+    prefix='logout',
+    viewset=apiview.LogoutViewset,
+    basename='logout'
+)
 
 urlpatterns = [
     path("", include(api_router.urls)),

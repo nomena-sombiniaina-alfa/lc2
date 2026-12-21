@@ -3,48 +3,49 @@ import { env } from "../env";
 import { session } from "./local-storage";
 
 
-export interface LoginRequest {
-    username: string;
-    password: string;
-}
-
-interface LoginResponse {
-    token: string;
-    is_superuser: boolean;
-}
 
 class HTTP{
     private client: AxiosInstance;
     public isAdmin: boolean = false;
     constructor(){
-        this.client = axios.create({
+        const client = axios.create({
             baseURL: env.BACKEND_URL,
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Token ${session.get('token')}`
+        });
+        client.interceptors.response.use(
+            (response) => response,
+
+            (error) => {
+                const status = error.response?.status;
+                if (status > 400) {
+                    window.location.href = "/";
+                }
+                return Promise.reject(error);
             }
-        })
-    }
-
-    async login(payload:LoginRequest): Promise<LoginResponse>{
-        const response = await this.client.post<LoginResponse>('/login/', payload);
-        this.client.defaults.headers.common['Authorization'] = `Token ${response.data.token}`;
-        return response.data
-    }
-
-    logout(): void{
-        this.client.defaults.headers.common['Authorization'] = null;
-    }
-    setToken(token: string):void{
-        this.client.defaults.headers.common['Authorization'] = `Token ${token}`;
+        );
+        this.client = client;
     }
 
     async get<T>(path:string, queryParams?: Record<string, string|number|boolean>): Promise<T>{
-        const response = await this.client.get<T>(path, {params:queryParams}) 
+        const headers = {
+            Authorization: `Token ${session.get('token')}`
+        }
+        const config = {params:queryParams, headers}
+        const response = await this.client.get<T>(path, config);
+
         return response.data
     }
     post<T>(path:string, payload: unknown){
-        return this.client.post<T>(path, payload)
+        const headers = {
+            Authorization: `Token ${session.get('token')}`,
+            'Content-Type': 'application/json',
+        }
+        return this.client.post<T>(path, payload, {headers})
+    }
+    delete<T>(path: string){
+        const headers = {
+            Authorization: `Token ${session.get('token')}`
+        }
+        return this.client.delete<T>(path, {headers})
     }
 
 }

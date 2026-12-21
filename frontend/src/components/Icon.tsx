@@ -18,6 +18,7 @@ import {
   Monitor,
   type LucideIcon,
   Terminal,
+  Trash,
 } from "lucide-react"
 
 const icons = {
@@ -37,7 +38,8 @@ const icons = {
   moon: Moon,
   sun: Sun,
   machine: Monitor,
-  terminal: Terminal
+  terminal: Terminal,
+  trash: Trash
 } satisfies Record<string, LucideIcon>
 
 export type IconName = keyof typeof icons
@@ -45,11 +47,13 @@ export type IconName = keyof typeof icons
 export default function Icon({
   name,
   size = 20,
+  color
 }: {
   name: IconName
-  size?: number
+  size?: number,
+  color?: string
 }) {
   const Component = icons?.[name]
 
-  return <Component size={size} className="shrink-0" aria-hidden="true" />
+  return <Component size={size} className="shrink-0" color={color} aria-hidden="true" />
 }

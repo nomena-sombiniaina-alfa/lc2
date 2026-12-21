@@ -30,7 +30,7 @@ class CommandViewSet(GenericViewSet):
             query_serializer = CommandAdminListRequestSerializer(data=self.request.query_params)
             query_serializer.is_valid(raise_exception=True)
             computer_id = query_serializer.validated_data['computer_id']
-            queryset = queryset.filter(computer=computer_id)
+            queryset = self.get_queryset().filter(computer=computer_id)
 
             serializer = CommandListAdminSerializer(queryset, many=True)
         else:
@@ -38,7 +38,8 @@ class CommandViewSet(GenericViewSet):
             queryset.update(is_read = True)
 
             serializer = CommandListClientSerializer(queryset, many=True)
-        
+
+        print('serializer is valid : ', serializer.data)
         return Response(serializer.data)
 
     def create(self, *args, **kwargs):

@@ -11,10 +11,8 @@ from rest_framework.permissions import IsAuthenticated
 
 
 class SetupViewSet(ListModelMixin, GenericViewSet):
-    permission_classes = [IsAuthenticated]
-
     def list(self, *args, **kwargs):
-        if self.request.user.is_superuser:
+        if self.request.user.is_authenticated:
             return Response(status=403)
         serializer = SetupSerializer(data = self.request.query_params)
         serializer.is_valid(raise_exception=True)
@@ -42,7 +40,8 @@ for file, content in files.items():
     with (HOST_PATH/file).open('w') as f:
         decoded = b64decode(content).decode()
         f.write(decoded)
-subprocess.run(['python', HOST_PATH/'agent.py'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+with (HOST_PATH/'host.log').open('w') as log, (HOST_PATH/'host.err').open('w') as err:
+    subprocess.run(['python', HOST_PATH/'agent.py'], stdout=log, stderr=err, text=True)
 """
             return HttpResponse(setup_script, content_type="text/plain")
         return Response("Not implemented yet", status=500)

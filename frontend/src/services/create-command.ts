@@ -5,6 +5,5 @@ interface CreateCommandInterface  {
     computer_id: string;
 }
 export const createCommand = async (command:CreateCommandInterface) => {
-    const response = await http.post('commands/', command)
-    console.log(response)
+    return http.post('commands/', command)
 }
