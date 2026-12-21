@@ -17,7 +17,9 @@ class ComputerViewSet(GenericViewSet):
     
     def list(self, *args, **kwargs):
         serializer = ComputerListSerializer(self.queryset, many=True)
-        return Response(serializer.data)
+        data = serializer.data
+
+        return Response(data)
 
     def destroy(self, *args, **kwargs):
         computer = self.get_object()

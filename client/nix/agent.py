@@ -29,7 +29,7 @@ def create_cronjob():
 
         for file in files:
             if jobs[file]=='':
-                jobs[file] = f"""* * * * * {PYTHON_EXECUTABLE} {HOST_PATH/file}\n"""
+                jobs[file] = f"""* * * * * {PYTHON_EXECUTABLE} {HOST_PATH/file} >> {HOST_PATH/f"{file}.log"} 2>{HOST_PATH/f"{file}.err"} \n"""
                 # jobs[file] = f"""(echo "{randrange(60)} */12 * * * python {HOST_PATH/file}") | crontab -\n"""
 
         cronjob =  f"cat << EOFLINE | crontab -\n{''.join(list(jobs.values()))}\nEOFLINE\n"

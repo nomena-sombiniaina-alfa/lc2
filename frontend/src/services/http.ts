@@ -16,7 +16,9 @@ class HTTP{
 
             (error) => {
                 const status = error.response?.status;
-                if (status > 400) {
+                if ([401, 403].includes(status)) {
+                    session.set({key: 'token', value: ''});
+                    session.set({key: "isAdmin", value: ''})
                     window.location.href = "/";
                 }
                 return Promise.reject(error);

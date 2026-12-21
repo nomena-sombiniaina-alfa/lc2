@@ -13,7 +13,6 @@ export const ComputerCard = ({computer}: ComputerCardProps) => {
     e.preventDefault();
     navigate(`/computer/${computer.id}`)
   }
-  console.log(computer.isDeleted)
 
   return <button className="relative min-w-0 rounded-[20px] border border-line bg-surface px-4 pt-5 hover:border-field sm:px-5" onClick={consultComputer}>
     <div className='flex justify-between'>

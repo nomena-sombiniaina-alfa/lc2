@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Icon from '../components/Icon'
 import { buttonOutline } from '../components/controlStyles'
-import { useNavigate, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { retrieveComputer, type ComputerDetailInterface } from '../services/retrieve-computer'
 import {Sidebar} from '../components/sidebar'
@@ -9,7 +9,7 @@ import CommandSender from '../components/command-sender'
 import { CommandHistory } from '../components/command-history'
 import { MachineIcon } from '../components/machine-icon'
 import { deleteComputer } from '../services/delete-computer'
-import { listComputers, type ComputerListItemInterface } from '../services/list-computers'
+import { type ComputerListItemInterface } from '../services/list-computers'
 import { queryClient } from '../queryclient'
 
 interface ComputerInfoInterface {
@@ -37,7 +37,6 @@ const displayInfo = (
 
 export const ComputerDetailPage = () => {
   const {id=''} = useParams<{id: string}>();
-  const navigate = useNavigate();
 
   const {data: computer={} as ComputerDetailInterface} = useQuery<ComputerDetailInterface>({
     queryKey: ['computer', id],

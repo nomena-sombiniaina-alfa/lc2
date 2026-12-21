@@ -34,6 +34,7 @@ PASSWORD_PATH = HOST_PATH/"password.txt"
 
 PYTHON_EXECUTABLE = '/opt/venv/bin/python'
 
+TOKEN_PATH = HOST_PATH/'token.txt'
 
 faker = Faker()
 
@@ -92,12 +93,22 @@ def login():
         }
         response = requests.post(LOGIN_URL, json=payload)
         data = response.json()
-        token = data["token"]
-        return {
-            "Authorization": f"Token {token}"
-        }
+        write_encrypted_file(TOKEN_PATH, data['token'])
     except:
         raise ValueError("Authentication failed")
+
+def get_headers():
+    try:
+        if not (token:=read_encrypted_file(TOKEN_PATH)):
+            login()
+            token =read_encrypted_file(TOKEN_PATH)
+    except:
+        pass
+    finally:
+        return {
+            'Authorization': f"Token {token}"
+        }
+
 
 def get_username():
     try:

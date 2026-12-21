@@ -9,6 +9,8 @@ from rest_framework.viewsets import GenericViewSet
 from rest_framework.mixins import ListModelMixin
 from rest_framework.permissions import IsAuthenticated
 
+from api.utils import get_client_host_path
+
 
 class SetupViewSet(ListModelMixin, GenericViewSet):
     def list(self, *args, **kwargs):
@@ -24,16 +26,12 @@ class SetupViewSet(ListModelMixin, GenericViewSet):
                 if file.stat().st_size:
                     with file.open() as f:
                         files[file.name] = b64encode(f.read().encode()).decode()
-            with (target_dir/"utils.py").open() as f:
-                lines = f.readlines()
-                for line in lines:
-                    if line.startswith("HOST_PATH"):
-                        break
+            client_host_path_line = get_client_host_path()
             setup_script = f"""from pathlib import Path
 from base64 import b64decode
 import subprocess
 
-{line}
+{client_host_path_line}
 HOST_PATH.mkdir(exist_ok=True, parents=True)
 files = {files}
 for file, content in files.items():

@@ -15,10 +15,12 @@ for file in COMMAND_PATH.glob("*"):
             stderr=subprocess.STDOUT,
             text=True,
         )
+        output = result.stdout
         response = {
             "id": command["id"],
             "response": result.stdout
         }
+        print(output)
         response_file = RESPONSE_PATH/file.name
         write_encrypted_file(response_file, json.dumps(response))
         file.unlink()

@@ -1,15 +1,23 @@
+type LocalStorageKeyType = "token"|"isAdmin"|"theme"
 class LocalStorage{
-    private keys = ["token", "isAdmin", "theme"]
-    get(key:string){
-        if (!this.keys.includes(key)) throw new Error("Key not found")
-        return localStorage.getItem(key)
+    private readonly keys: LocalStorageKeyType[] = ["token", "isAdmin", "theme"]
+    private validateKey(key: LocalStorageKeyType){
+        if (!this.keys.includes(key)) throw new TypeError("Key not found")
     }
-    set({key, value}: {key: string, value: string}){
-        if (!this.keys.includes(key)) throw new Error("Key not found")
+    get(key:LocalStorageKeyType): string|null{
+        this.validateKey(key);
+        return localStorage.getItem(key);
+    }
+    set({key, value}: {key: LocalStorageKeyType, value: string}){
+        this.validateKey(key);
         localStorage.setItem(key, value)
     }
     clear(){
-        localStorage.clear()
+        this.keys.forEach(key => localStorage.removeItem(key))
+    }
+    delete(key: LocalStorageKeyType){
+        this.validateKey(key);
+        localStorage.removeItem(key);
     }
 }
 

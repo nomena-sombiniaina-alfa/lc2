@@ -20,6 +20,5 @@ class RegisterViewSet(GenericViewSet):
                 password=data["password"]
             )
             computer = Computer.objects.create(owner=user, **data["computer"])
-            print("Computer created : ", computer)
         return Response(status=204)
 

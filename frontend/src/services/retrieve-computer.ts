@@ -38,7 +38,6 @@ const transformDTO = (dto: ComputerDetailInterfaceDTO):ComputerDetailInterface =
     }
 }
 export const retrieveComputer = async (id: string): Promise<ComputerDetailInterface> => {
-
     const computer = await http.get<ComputerDetailInterfaceDTO>(`/computers/${id}`)
     return transformDTO(computer)
 }

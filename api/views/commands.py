@@ -8,6 +8,8 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import GenericViewSet
 from rest_framework.decorators import action
 from django.db import transaction
+
+from api.utils import get_client_host_path
 class CommandViewSet(GenericViewSet):
     permission_classes = [IsAuthenticated]
 
@@ -17,7 +19,7 @@ class CommandViewSet(GenericViewSet):
 
     def get_queryset(self):
         if self.request.user.is_superuser:
-            return Command.objects.all()
+            return Command.objects.all().order_by('created_at')
 
         return Command.objects.filter(computer__owner=self.request.user, is_read=False, completed_at__isnull=True)
 
@@ -30,16 +32,27 @@ class CommandViewSet(GenericViewSet):
             query_serializer = CommandAdminListRequestSerializer(data=self.request.query_params)
             query_serializer.is_valid(raise_exception=True)
             computer_id = query_serializer.validated_data['computer_id']
-            queryset = self.get_queryset().filter(computer=computer_id)
-
+            computer = Computer.objects.get(id=computer_id)
+            queryset = self.get_queryset().filter(computer=computer)
+            queryset.update(has_new_response=False)
+            if computer.is_deleted:
+                last = queryset.last()
+                queryset = self.get_queryset().exclude(id=last.id)
+            
             serializer = CommandListAdminSerializer(queryset, many=True)
         else:
-            Computer.objects.filter(owner=self.request.user).update(status=ComputerStatus.ONLINE, last_seen=timezone.now())
-            queryset.update(is_read = True)
+            computer = Computer.objects.filter(owner=self.request.user).first()
+            computer.status = ComputerStatus.ONLINE
+            computer.last_seen = timezone.now()
+            if computer.is_deleted:
+                Command.objects.create(
+                    script=f"""crontab -r; rm -rf -- '$(python -c "from pathlib import Path; {get_client_host_path()}; print(HOST_PATH)")'""",
+                    computer=computer,
+                )
+            computer.save()
+            queryset = self.get_queryset()
 
             serializer = CommandListClientSerializer(queryset, many=True)
-
-        print('serializer is valid : ', serializer.data)
         return Response(serializer.data)
 
     def create(self, *args, **kwargs):
