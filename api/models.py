@@ -11,17 +11,19 @@ class ComputerStatus(models.TextChoices):
 
 class Computer(models.Model):
     id = models.UUIDField(default=uuid4, unique=True, editable=False, primary_key=True)
-    hostname = models.CharField(max_length=50)
     status = models.CharField(default=ComputerStatus.ONLINE, choices=ComputerStatus.choices, max_length=6)
     last_seen = models.DateTimeField(auto_now=True)
     created_at = models.DateTimeField(auto_now_add=True)
     owner = models.OneToOneField(User, on_delete=models.CASCADE)
+    
+    hostname = models.CharField(max_length=50)
     installation_user = models.CharField()
     home_user = models.CharField()
     os = models.CharField()
     os_release = models.CharField()
     os_version = models.CharField()
     architecture = models.CharField()
+
     is_deleted = models.BooleanField(default=False)
 
     def save(self, *args, **kwargs)-> None:

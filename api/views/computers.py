@@ -16,7 +16,7 @@ class ComputerViewSet(GenericViewSet):
         return Response(serializer.data)
     
     def list(self, *args, **kwargs):
-        serializer = ComputerListSerializer(self.queryset, many=True)
+        serializer = ComputerListSerializer(self.get_queryset(), many=True)
         data = serializer.data
 
         return Response(data)

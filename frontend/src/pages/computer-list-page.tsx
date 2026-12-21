@@ -29,6 +29,7 @@ export const  ComputerListPage = () => {
       {computers?.map(computer => (
         <ComputerCard key={computer.id} computer={computer} />
       ))}
+      
     </div>
   </section>
 </main>

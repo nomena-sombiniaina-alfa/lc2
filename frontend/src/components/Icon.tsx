@@ -19,6 +19,7 @@ import {
   type LucideIcon,
   Terminal,
   Trash,
+  MonitorX,
 } from "lucide-react"
 
 const icons = {
@@ -39,7 +40,8 @@ const icons = {
   sun: Sun,
   machine: Monitor,
   terminal: Terminal,
-  trash: Trash
+  trash: Trash,
+  "monitor-x": MonitorX
 } satisfies Record<string, LucideIcon>
 
 export type IconName = keyof typeof icons
