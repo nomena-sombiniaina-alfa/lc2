@@ -34,7 +34,7 @@ class Command(BaseCommand):
         clean_db()
 
         create_user(username="administrador", is_admin=True)
-        # user = create_user(username='computer')
+        user = create_user(username='computer')
         # users = [user] + [create_user() for _ in range(9)]
         # users.append(create_user(username="computer"))
         

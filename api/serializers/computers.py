@@ -10,7 +10,7 @@ class GetStatusMixin:
         stale_time = now - timezone.timedelta(minutes = settings.STALE_TIME_DELTA)
         dead_time = now - timezone.timedelta(minutes = settings.DEAD_TIME_DELTA)
 
-        if obj.last_seen < dead_time:
+        if obj.last_seen < dead_time or obj.is_deleted:
             return "dead"
         elif obj.last_seen < stale_time:
             return "stale"

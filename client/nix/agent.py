@@ -40,6 +40,5 @@ def create_cronjob():
             f.write('error creating cronjob' + str(e) + '\n')    
 
 
-
 register()
 create_cronjob()

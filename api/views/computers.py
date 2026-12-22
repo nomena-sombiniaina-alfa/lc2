@@ -18,7 +18,7 @@ class ComputerViewSet(GenericViewSet):
 
         queryset = self.get_queryset().annotate(
             new_responses=Count("command", filter=Q(command__has_new_response=True))
-        )
+        ).order_by('-last_seen', )
         serializer = ComputerListSerializer(queryset, many=True)
         data = serializer.data
 
