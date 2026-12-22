@@ -1,257 +1,156 @@
-# LC2 — Educational Mini C2 (Django / React)
+# LC2 — Full-Stack Management Dashboard
 
-> **WARNING — MALICIOUS BEHAVIOR**
+LC2 is a personal full-stack development project built with **Django REST Framework, React, and TypeScript**.
+
+The project explores the development of a complete web application around a simplified Command and Control (C2) architecture. Its primary purpose is to practice real-world software development: designing a REST API, managing application data, handling authentication and permissions, and building a responsive frontend.
+
+The application is composed of three independent parts: a Django backend, a React management dashboard, and an experimental Python client for Linux.
+
+> [!CAUTION]
+> **LC2 is a malware prototype, not a legitimate remote administration tool.**
 >
-> LC2 is an educational project that reproduces, on a small scale, some mechanisms of a *Command and Control* (C2) system. Its client can receive instructions from a server and execute commands on the machine where it runs.
+> Its Linux client can retrieve instructions from a remote server and execute them locally. This behavior is inherently dangerous.
 >
-> **This behavior is inherently dangerous and malicious in nature.** This project is not intended for legitimate everyday use, routine machine administration, or deployment on third-party systems. It is provided exclusively for educational purposes, demonstrations, and experimentation in an isolated laboratory, using machines owned by the user or for which explicit authorization has been obtained.
+> Never run this project on a personal workstation, corporate environment, production infrastructure, or any system without explicit authorization. Use only isolated, disposable laboratory environments.
 >
-> **LC2 can be deployed in a controlled laboratory to demonstrate the general operation of a simplified C2 system. This does not mean that it is safe, reliable, or ready for production deployment.**
+> The project is experimental, unaudited, and not suitable for production use.
 
 ## Overview
 
-LC2 is a personal project developed for educational purposes. It combines two main learning objectives:
+LC2 consists of three main components:
 
-1. **Understanding the general operation of a simplified C2 system**: a central server, a management interface, and a laboratory client communicating with each other.
-2. **Practicing full-stack development** using Django and Django REST Framework for the backend, and React and TypeScript for the frontend.
+### Backend — Django REST Framework
 
-The project consists of three independent components that work together:
+The backend acts as the central API and coordinates communication between the dashboard and registered computers.
 
-- **Django Backend**: central API, user and machine management, command creation, and command result collection.
-- **React Frontend**: operator dashboard, machine monitoring, command submission, and result visualization.
-- **Python Linux Client**: server registration, periodic command retrieval, local command execution, and result transmission.
+Its responsibilities include:
 
-Together, these components demonstrate the general operation of a C2-like client-server architecture, from command creation to result collection.
+- User authentication and access control.
+- Computer registration and information management.
+- Command creation and storage.
+- Providing pending commands to registered clients.
+- Receiving and storing execution results.
+- Tracking computer status and activity.
 
-This is an intentionally simple prototype. Its primary purpose is educational: understanding how the components of such an application interact while learning how to build a complete web application.
+The management endpoints are restricted to authenticated administrators. The client-facing endpoints handle the communication between registered machines and the server.
 
-## Project Nature and Usage Restrictions
+### Frontend — React & TypeScript
 
-LC2 is a dual-use project whose client implements behaviors comparable to those found in C2 malware. It should therefore not be presented as a simple remote administration tool.
+The frontend is an administrator-only management dashboard.
 
-**Intended uses:**
+It provides an interface to:
 
-- Educational demonstration of a simplified C2 architecture.
-- Experimentation in an isolated and controlled local laboratory.
-- Learning Django, Django REST Framework, React, and TypeScript.
-- Studying client-server architecture and API communication.
-- Analyzing the security risks associated with a prototype.
+- Authenticate administrators.
+- Browse registered computers and their statuses.
+- Inspect computer information.
+- Submit commands to selected computers.
+- Browse command history and execution results.
+- Manage the available computer records.
 
-**Unintended uses:**
+The frontend communicates exclusively with the Django API. It does not communicate directly with the Linux clients.
 
-- Operating against third-party machines or networks.
-- Deployment on an organization's infrastructure.
-- Administration of workstations or servers in real-world environments.
-- Stealth, unauthorized access, surveillance, or persistence on a system.
-- Distribution as an operational C2 service.
+### Client — Python (Linux)
 
-Only use this project on systems you own or are explicitly authorized to test. Do not expose it to the Internet or connect it to a production network.
+The client is an experimental Linux prototype responsible for communicating with the central server.
 
-## This Project Is Not an Alternative to Sliver or Empire
+It periodically contacts the API to retrieve pending instructions, processes them locally, and sends the resulting output back to the server.
 
-LC2 **is not a professional C2 framework** and does not claim to provide the features, reliability, security, or maturity of established tools such as [Sliver](https://github.com/BishopFox/sliver) or [Empire](https://github.com/BC-SECURITY/Empire).
+Its communication follows a pull-based model: the client initiates communication rather than maintaining a permanent connection to the backend.
 
-It is a small educational project consisting of a management interface and an experimental client-server communication mechanism. It does not provide the guarantees required to be considered an operational platform.
-
-It must not be used as a real Red Team tool, for production penetration testing, or for remote system administration.
+This component is intentionally included to complete the application's client-server architecture, but it is also the most dangerous part of the project.
 
 ## Architecture
 
-The project is organized around three independent components, each with a specific responsibility.
+The general communication flow is:
 
-### 1. Django Backend — Central API
-
-The backend is the core of the system. Developed with Python, Django, and Django REST Framework, it exposes a REST API that handles communication between the web interface and Linux clients.
-
-Its main responsibilities include:
-
-- Managing users and authentication.
-- Registering and identifying client machines.
-- Storing machine-related information.
-- Creating and managing commands intended for clients.
-- Receiving and storing command execution results.
-- Providing the data required by the management interface.
-
-It therefore acts as the central server: it stores information and coordinates communication between the different components.
-
-### 2. React Frontend — Management Interface
-
-The frontend is a web application developed with React and TypeScript. It provides a graphical interface through which the operator can access and manage the information exposed by the backend.
-
-Its main responsibilities include:
-
-- Authenticating users with the server.
-- Displaying the list of registered machines.
-- Viewing machine information and status.
-- Creating and submitting commands to the backend.
-- Viewing previously created commands.
-- Displaying responses returned by clients.
-- Presenting information through a management dashboard.
-
-The frontend does not communicate directly with client machines. All communication goes through the Django API.
-
-### 3. Python Linux Client — Laboratory Agent
-
-The client is an experimental Python program designed for Linux environments. It represents the component running on the client machine.
-
-Its main responsibilities include:
-
-- Registering with the central server.
-- Communicating periodically with the API.
-- Retrieving available commands.
-- Executing received commands locally.
-- Sending execution results back to the server.
-- Repeating this cycle according to its scheduling mechanism.
-
-It operates periodically: it contacts the server to retrieve available instructions, processes the commands it receives, and transmits the corresponding results.
-
-**Warning:** retrieving and executing remote commands is dangerous behavior. The client must only be executed in an authorized and isolated laboratory environment.
-
-### Overall Communication Flow
-
-The general operation can be summarized as follows:
-
-1. The Linux client registers with the backend.
-2. The frontend retrieves information about registered machines.
-3. The operator creates a command through the interface.
+1. A Linux client registers with the backend.
+2. The administrator accesses the React dashboard.
+3. The administrator selects a computer and submits a command.
 4. The backend stores the command.
-5. The client periodically communicates with the server and retrieves the instructions intended for it.
-6. The client executes the command locally and sends its result back.
-7. The backend stores the response, allowing the frontend to display it.
+5. The client periodically retrieves its pending commands.
+6. The client processes the instructions and returns their results.
+7. The backend stores the responses, which become available in the dashboard.
+
+```text
+                  ADMINISTRATOR
+                        |
+                        v
+              +-------------------+
+              |   React Frontend  |
+              |   TypeScript      |
+              +-------------------+
+                        |
+                     REST API
+                        |
+                        v
+              +-------------------+
+              |   Django / DRF    |
+              |   Central API     |
+              +-------------------+
+                        |
+                +-------+-------+
+                |               |
+             Database       REST API
+                                |
+                         +------+------+
+                         |             |
+                         v             v
+                    Linux Client  Linux Client
+                    (Python)      (Python)
+```
+
+All application data and communication between the dashboard and clients are handled by the backend.
+
+## Technology Stack
+
+| Component | Main technologies |
+|---|---|
+| Backend | Python, Django, Django REST Framework |
+| Frontend | React, TypeScript, Vite |
+| Data fetching | TanStack Query, Axios |
+| UI | Tailwind CSS, Lucide React |
+| Database | SQLite |
+| Linux client | Python, Requests |
+| Development environment | Docker |
 
 ## Project Structure
 
 ```text
 lc2/
-├── api/                 # Django API: models, serializers, views, and permissions
+├── api/                 # Django REST API
 ├── client/
-│   ├── nix/             # Experimental Python client for Linux
+│   ├── nix/             # Experimental Linux client
 │   ├── Dockerfile
 │   └── Docker-compose.yaml
-├── frontend/            # React / TypeScript interface
-│   ├── src/
-│   │   ├── components/  # UI components
-│   │   ├── context/     # React contexts
-│   │   ├── pages/       # Application pages
-│   │   └── services/    # API calls and utility functions
-│   └── package.json
+├── frontend/            # React application
+│   └── src/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       └── services/
 ├── lc2/                 # Django project configuration
 ├── manage.py
 └── requirements.txt
 ```
 
-## Technologies Used
-
-| Component | Technologies |
-|---|---|
-| Backend | Python, Django, Django REST Framework |
-| Frontend | React, TypeScript, Vite |
-| UI | Tailwind CSS, Lucide |
-| Frontend data management | TanStack Query, Axios |
-| Database | SQLite |
-| Linux Client | Python, Requests |
-| Testing Environment | Docker, Debian |
-
-## Learning Objectives
-
-### Backend Development — Django
-
-- Organizing a Django project and separating responsibilities.
-- Designing database models and their relationships.
-- Building a REST API with Django REST Framework.
-- Using serializers, ViewSets, routers, and permissions.
-- Understanding authentication and access control.
-- Handling errors and testing API endpoints.
-
-### Frontend Development — React / TypeScript
-
-- Organizing a React application using components and pages.
-- Defining types for data exchanged with the API.
-- Consuming an API using Axios.
-- Managing remote data with TanStack Query.
-- Building a dashboard interface.
-- Handling loading states, errors, and navigation.
-
-### Understanding a Simplified C2 Architecture
-
-- Identifying the roles of the server, interface, and client.
-- Understanding periodic client-server communication.
-- Observing how machines and communication exchanges are represented in an interface.
-- Identifying the security risks associated with remote command execution.
-
-The goal is not to develop a stealth tool or a complete offensive framework, but to understand the components of a simplified C2 architecture and the risks associated with it.
-
 ## Project Status
 
-LC2 is a learning prototype. Its features are experimental, and some workflows may be incomplete or contain errors.
+LC2 is a personal development prototype, not a finished or production-ready application.
 
-Known issues include:
+The main focus is on full-stack development, application architecture, API design, frontend state management, and the integration of independent components.
 
-- Client registration and serializer consistency.
-- Resource and response access control.
-- Command history retrieval.
-- Inconsistencies between some API routes and client requests.
-- Machine presence and status management.
-- Communication reliability and error handling.
-- Dependency configuration and documentation.
+Some aspects of the implementation remain experimental, particularly client communication, error handling, and security.
 
-The repository has not undergone a security audit or real-world validation.
+**This project has not undergone a security audit.**
 
-## Installation and Laboratory Demonstration
+## Security Notice
 
-Installation instructions have not yet been finalized. The backend's `requirements.txt` file is currently empty, meaning Python dependencies must be identified and installed separately.
+The client implements potentially harmful behaviors, including remote command execution and periodic communication with a central server.
 
-The frontend uses npm and Vite. The Linux client includes a Dockerfile and a Compose file, but their presence does not mean the environment is secure by default.
+Additional limitations include experimental authentication and communication mechanisms, incomplete security controls, and cryptographic practices that are not suitable for protecting sensitive information.
 
-Any demonstration must remain within an isolated laboratory, using test machines and without exposure to a production network. Check network settings, mounted volumes, and container privileges before starting the components.
+Docker alone does not guarantee isolation.
 
-## Security Warnings
+Do not expose the application to the Internet, connect it to a production network, or use it on systems containing personal or confidential data.
 
-**This project is neither secure, audited, nor suitable for production use.**
-
-The prototype contains dangerous behaviors and known limitations, including:
-
-- The Python client can execute shell commands received from the server.
-- The client includes a periodic scheduling mechanism.
-- Authentication and authorization controls are incomplete.
-- Some operations do not sufficiently verify resource ownership.
-- Communications and credentials do not benefit from a security architecture suitable for real-world use.
-- The mechanism presented as encryption does not provide reliable cryptographic protection: the key is stored alongside the encrypted content, and the encryption mode used does not provide data authentication.
-- Error handling, state management, and network communication remain experimental.
-
-These weaknesses may result in unintended actions, data exposure, or compromise of a laboratory machine.
-
-### Minimum Precautions for Laboratory Demonstrations
-
-- Use a virtual machine or disposable laboratory environment.
-- Isolate the laboratory network from production networks and the Internet whenever possible.
-- Do not mount personal or sensitive directories inside containers.
-- Do not run the client with elevated privileges.
-- Use only test accounts, data, and machines.
-- Destroy or reset the environment after experimentation.
-- Never consider Docker alone as a guarantee of isolation: container privileges, mounted volumes, capabilities, and network access also matter.
-
-The fact that the project can run in a laboratory does not constitute a security validation.
-
-## Project Status Summary
-
-| Item | Status |
-|---|---|
-| Purpose | Learning and laboratory demonstration |
-| Nature | Simplified C2 prototype with dangerous behavior |
-| Backend | Django / DRF |
-| Frontend | React / TypeScript |
-| Client | Python for Linux |
-| Security Audit | None |
-| Production Ready | **No** |
-| Use on Third-Party Systems | **Not Authorized** |
-
-## License and Disclaimer
-
-This repository is shared for educational purposes and personal research. It is provided "as is", without any guarantee of functionality, security, or suitability for a particular purpose.
-
-Users are responsible for their experimentation environment and must comply with applicable laws and obtain authorization from the owners of the systems they use.
-
----
-
-**LC2 — Educational Django / React mini-project and simplified C2 demonstrator. Dangerous behavior. Isolated laboratory use only. Not audited. Not intended for production.**
+Use only isolated laboratory environments with disposable machines and test data.
