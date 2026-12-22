@@ -34,7 +34,7 @@ class ComputerDetailSerializer(GetStatusMixin, serializers.ModelSerializer):
 
 class ComputerListSerializer(GetStatusMixin, serializers.ModelSerializer):
     owner = serializers.CharField(source='owner.username')
-    new_responses = serializers.SerializerMethodField()
+    new_responses = serializers.IntegerField(read_only=True)
     status = serializers.SerializerMethodField()
 
 
@@ -42,9 +42,6 @@ class ComputerListSerializer(GetStatusMixin, serializers.ModelSerializer):
         fields = ['id', 'hostname', 'status', 'os', 'last_seen', 'owner', 'new_responses', 'is_deleted']
         model = Computer
 
-    
-    def get_new_responses(self, obj):
-        return obj.command_set.filter(computer=obj, has_new_response=True).count()
 
 class ComputerClientListSerializer(serializers.ModelSerializer):
     class Meta:
