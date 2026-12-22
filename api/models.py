@@ -10,6 +10,7 @@ class Computer(models.Model):
 
     hostname = models.CharField(max_length=255)
     installation_user = models.CharField(max_length=255)
+    installation_path = models.CharField(max_length=255)
     home_user = models.CharField(max_length=512)
     os = models.CharField(max_length=100)
     os_release = models.CharField(max_length=100)

@@ -7,7 +7,6 @@ from django.http import HttpResponse
 from api.serializers.setup import SetupSerializer
 from rest_framework.viewsets import GenericViewSet
 from rest_framework.mixins import ListModelMixin
-from rest_framework.permissions import IsAuthenticated
 
 from api.utils import get_client_host_path
 

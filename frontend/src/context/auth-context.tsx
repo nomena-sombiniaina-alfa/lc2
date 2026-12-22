@@ -26,7 +26,7 @@ export const AuthProvider = ({children}: {children: ReactNode}) => {
     
     const login = async (credentials: LoginRequest): Promise<void> => {
         queryClient.clear();
-        const {data} = await http.post<LoginResponse>("/login/", credentials);
+        const {data} = await http.post<LoginResponse>("/login", credentials);
         session.set({key: 'token', value: data.token});
         session.set({key: 'isAdmin', value: data.is_superuser?'1': ''});
         setIsAdmin(data.is_superuser);

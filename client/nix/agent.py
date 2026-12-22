@@ -1,4 +1,5 @@
-from utils import register, PYTHON_EXECUTABLE, HOST_PATH
+from utils import register
+from constants import HOST_PATH, PYTHON_EXECUTABLE
 import subprocess
 
 

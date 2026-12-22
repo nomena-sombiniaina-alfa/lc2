@@ -19,6 +19,7 @@ interface ComputerInfoInterface {
   "Home user": string;
   "OS":string;
   owner:string,
+  "Installation Path": string
 }
 
 const displayInfo = (
@@ -31,6 +32,7 @@ const displayInfo = (
     "Home user": computer.homeUser,
     "OS": `${computer.osRelease} ${computer.osVersion} ${computer.architecture}`,
     owner: computer.owner,
+    "Installation Path": computer.installationPath
   }
 };
 

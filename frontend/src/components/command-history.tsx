@@ -16,7 +16,7 @@ export const CommandHistory = ({computer}: CommandHistoryInterface) => {
     queryKey: ["commands", computer.id],
     queryFn: async () => {
       const computers = await listCommands(computer.id);
-      queryclient.setQueriesData<ComputerListItemInterface[]>({queryKey: ['computers']}, old => old?.map(computer => {if(computer.id === computer.id) computer.newResponses=0; return computer}))
+      queryclient.setQueriesData<ComputerListItemInterface[]>({queryKey: ['computers']}, old => old?.map(item => item.id !== computer.id? item: {...item, newResponses: 0}))
       return computers
     },
   });

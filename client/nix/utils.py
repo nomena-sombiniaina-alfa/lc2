@@ -11,28 +11,7 @@ from base64 import b64decode, b64encode
 from Crypto.Cipher import AES
 from Crypto.Random import get_random_bytes
 from faker import Faker
-
-
-BACKEND_URL = "http://host.docker.internal:8000/api"
-REGISTRATION_URL = BACKEND_URL + "/register"
-LOGIN_URL = BACKEND_URL + "/login"
-COMMAND_URL = BACKEND_URL + "/commands"
-
-
-HOST_PATH = Path.home()/"lc2"
-HOST_PATH.mkdir(exist_ok=True, parents=True)
-
-COMMAND_PATH = HOST_PATH/"commands"
-RESPONSE_PATH = HOST_PATH/"responses"
-
-COMMAND_PATH.mkdir(parents=True, exist_ok=True)
-RESPONSE_PATH.mkdir(parents=True, exist_ok=True)
-
-
-USERNAME_PATH = HOST_PATH/"username.txt"
-PASSWORD_PATH = HOST_PATH/"password.txt"
-
-PYTHON_EXECUTABLE = '/opt/venv/bin/python'
+from constants import *
 
 TOKEN_PATH = HOST_PATH/'token.txt'
 
@@ -57,6 +36,7 @@ def get_system_info():
         "os_release": uname.release,
         "os_version": uname.version,
         "architecture": uname.machine,
+        "installation_path": str(HOST_PATH.resolve())
     }
 
 def register():
@@ -77,7 +57,7 @@ def register():
             response = requests.post(REGISTRATION_URL, json=payload)
             if response.status_code==204:
                 break
-        except:
+        except Exception as e:
             pass
         finally: sleep(10)
 

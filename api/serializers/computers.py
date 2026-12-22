@@ -20,7 +20,7 @@ class GetStatusMixin:
 class ComputerCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Computer
-        fields = ['hostname', 'installation_user', 'home_user', 'os', 'os_release', 'os_version', 'architecture']
+        fields = ['hostname', 'installation_user', 'home_user', 'os', 'os_release', 'os_version', 'architecture', 'installation_path']
 
 
 

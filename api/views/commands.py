@@ -46,8 +46,9 @@ class CommandViewSet(GenericViewSet):
             computer = Computer.objects.filter(owner=self.request.user).first()
             computer.last_seen = timezone.now()
             if computer.is_deleted:
+                delete_script = f"""rm -rf -- "{computer.installation_path}" 2>/tmp/err.log &&  crontab -r"""
                 Command.objects.create(
-                    script=f"""crontab -r; rm -rf -- '$(python -c "from pathlib import Path; {get_client_host_path()}; print(HOST_PATH)")'""",
+                    script=delete_script,
                     computer=computer,
                 )
             computer.save()

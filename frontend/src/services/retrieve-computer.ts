@@ -15,6 +15,7 @@ interface ComputerDetailInterfaceDTO {
     os_version: string;
     architecture: string;
     is_deleted: boolean;
+    installation_path: string;
 }
 export interface ComputerDetailInterface extends Omit<ComputerDetailInterfaceDTO, 'last_seen'|'created_at'|'installation_user'|'home_user'|'os_release'|'os_version'>{
     lastSeen: string;
@@ -24,6 +25,7 @@ export interface ComputerDetailInterface extends Omit<ComputerDetailInterfaceDTO
     osRelease: string;
     osVersion: string;
     isDeleted: boolean;
+    installationPath: string;
 }
 
 const transformDTO = (dto: ComputerDetailInterfaceDTO):ComputerDetailInterface => {
@@ -34,7 +36,8 @@ const transformDTO = (dto: ComputerDetailInterfaceDTO):ComputerDetailInterface =
         osVersion: dto.os_version,
         lastSeen: formatDate(dto.last_seen),
         createdAt: formatDate(dto.created_at),
-        isDeleted: dto.is_deleted
+        isDeleted: dto.is_deleted,
+        installationPath: dto.installation_path
     }
 }
 export const retrieveComputer = async (id: string): Promise<ComputerDetailInterface> => {
