@@ -3,9 +3,8 @@ from rest_framework.authtoken.models import Token
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 from rest_framework.permissions import AllowAny
-from api.models import Computer, ComputerStatus
+from api.models import Computer
 from api.serializers.login import LoginSerializer
-from rest_framework.decorators import action
 
 
 class LoginViewSet(GenericViewSet):
@@ -22,7 +21,7 @@ class LoginViewSet(GenericViewSet):
         user = serializer.validated_data["user"]
 
         token, _ = Token.objects.get_or_create(user=user)
-        Computer.objects.filter(owner=user).update(last_seen=timezone.now(), status=ComputerStatus.ONLINE)
+        Computer.objects.filter(owner=user).update(last_seen=timezone.now())
         return Response({
             "token": token.key,
             "is_superuser": user.is_superuser,

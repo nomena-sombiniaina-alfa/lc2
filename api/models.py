@@ -1,17 +1,9 @@
 from django.db import models
 from uuid import uuid4
 from django.contrib.auth.models import User
-from django.utils import timezone
-
-class ComputerStatus(models.TextChoices):
-    ONLINE = "online", "Online"
-    STALE = "stale", "Stale"
-    DEAD = "dead", "Dead"
-
 
 class Computer(models.Model):
     id = models.UUIDField(default=uuid4, unique=True, editable=False, primary_key=True)
-    status = models.CharField(default=ComputerStatus.ONLINE, choices=ComputerStatus.choices, max_length=6)
     last_seen = models.DateTimeField(auto_now=True)
     created_at = models.DateTimeField(auto_now_add=True)
     owner = models.OneToOneField(User, on_delete=models.CASCADE)
