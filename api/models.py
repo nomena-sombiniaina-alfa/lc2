@@ -29,3 +29,4 @@ class Command(models.Model):
     completed_at = models.DateTimeField(null=True, blank=True)
     is_read = models.BooleanField(default=False)
     has_new_response = models.BooleanField(default=False)
+    is_deletion_script = models.BooleanField(default=False)

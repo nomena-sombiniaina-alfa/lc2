@@ -8,8 +8,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import GenericViewSet
 from rest_framework.decorators import action
 from django.db import transaction
-
-from api.utils import get_client_host_path
+from django.db.models import Q
 
 
 class CommandViewSet(GenericViewSet):
@@ -21,9 +20,16 @@ class CommandViewSet(GenericViewSet):
 
     def get_queryset(self):
         if self.request.user.is_superuser:
-            return Command.objects.all().order_by('created_at')
+            return Command.objects.filter(is_deletion_script=False).order_by('created_at')
 
-        return Command.objects.filter(computer__owner=self.request.user, is_read=False, completed_at__isnull=True)
+        return Command.objects.filter(
+            computer__owner = self.request.user, 
+            is_read=False, 
+            completed_at__isnull=True
+        ).filter(
+            Q(computer__is_deleted=True, is_deletion_script=True)
+            | Q(computer__is_deleted=False, is_deletion_script=False)
+        )
 
     @action(methods=['post'], detail=False)
     def consume(self, *args, **kwargs):
@@ -36,23 +42,14 @@ class CommandViewSet(GenericViewSet):
             computer_id = query_serializer.validated_data['computer_id']
             computer = get_object_or_404(Computer, id=computer_id)
             queryset = self.get_queryset().filter(computer=computer)
+
             queryset.update(has_new_response=False)
-            if computer.is_deleted:
-                last = queryset.last()
-                queryset = self.get_queryset().exclude(id=last.id)
-            
+
             serializer = CommandListAdminSerializer(queryset, many=True)
         else:
-            computer = Computer.objects.filter(owner=self.request.user).first()
+            computer = get_object_or_404(Computer, owner=self.request.user)
             computer.last_seen = timezone.now()
-            if computer.is_deleted:
-                delete_script = f"""rm -rf -- "{computer.installation_path}" 2>/tmp/err.log &&  crontab -r"""
-                Command.objects.create(
-                    script=delete_script,
-                    computer=computer,
-                )
             computer.save()
-            queryset = self.get_queryset()
 
             serializer = CommandListClientSerializer(queryset, many=True)
         return Response(serializer.data)
@@ -68,13 +65,20 @@ class CommandViewSet(GenericViewSet):
         computer_id = data["computer_id"]
         script = data["script"]
 
-        computer = get_object_or_404(Computer, id=computer_id)
+        computer = get_object_or_404(Computer, id=computer_id, is_deleted=False)
+
         Command.objects.create(computer=computer, script=script)
+        
         return Response(status=204)
 
     @action(methods=['patch'], detail=False, url_name='bulk-update', url_path='bulk-update')
     def bulk_update(self, *args, **kwargs):
         if self.request.user.is_superuser:
+            return Response(status=403)
+
+        
+        computer = get_object_or_404(Computer, owner=self.request.user)
+        if computer.is_deleted:
             return Response(status=403)
         
         serializer = CommandResponseSerializer(data=self.request.data, many=True)
@@ -83,19 +87,19 @@ class CommandViewSet(GenericViewSet):
         queryset = self.get_queryset()
 
         command_ids = [item['id'] for item in data]
-        commands = list(queryset.filter(id__in=command_ids, completed_at__isnull=True))
         
         responses = {item['id']:item['response'] for item in data}
+        
         now = timezone.now()
-
-        for command in commands:
-            command.response = responses[command.id]
-            command.completed_at = now
-            command.has_new_response = True
-
         with transaction.atomic():
-            Command.objects.bulk_update(commands, ['response', 'completed_at', 'has_new_response'])
-            Computer.objects.filter(owner=self.request.user).update(last_seen=timezone.now())
+            commands = list(queryset.filter(id__in=command_ids, completed_at__isnull=True))
+            for command in commands:
+                command.response = responses[command.id]
+                command.completed_at = now
+                command.has_new_response = True
+
+                Command.objects.bulk_update(commands, ['response', 'completed_at', 'has_new_response'])
+                Computer.objects.filter(owner=self.request.user).update(last_seen=timezone.now())
         return Response(status=204)
 
 
