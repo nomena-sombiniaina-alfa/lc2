@@ -3,27 +3,21 @@ from uuid import uuid4
 from django.contrib.auth.models import User
 
 class Computer(models.Model):
-    id = models.UUIDField(default=uuid4, unique=True, editable=False, primary_key=True)
+    id = models.UUIDField(default=uuid4, editable=False, primary_key=True)
     last_seen = models.DateTimeField(auto_now=True)
     created_at = models.DateTimeField(auto_now_add=True)
     owner = models.OneToOneField(User, on_delete=models.CASCADE)
-    
-    hostname = models.CharField(max_length=50)
-    installation_user = models.CharField()
-    home_user = models.CharField()
-    os = models.CharField()
-    os_release = models.CharField()
-    os_version = models.CharField()
-    architecture = models.CharField()
 
+    hostname = models.CharField(max_length=255)
+    installation_user = models.CharField(max_length=255)
+    home_user = models.CharField(max_length=512)
+    os = models.CharField(max_length=100)
+    os_release = models.CharField(max_length=100)
+    os_version = models.CharField(max_length=255)
+    architecture = models.CharField(max_length=50)
+    
     is_deleted = models.BooleanField(default=False)
 
-    def save(self, *args, **kwargs)-> None:
-        if not self.id:
-            count = Computer.objects.filter(hostname__startswith=self.hostname).count()
-            if count:
-                self.hostname += f" {count+1}"
-        super().save(*args, **kwargs)
 
 class Command(models.Model):
     id = models.UUIDField(default=uuid4, unique=True, editable=False, primary_key=True)

@@ -13,7 +13,7 @@ from api.utils import get_client_host_path
 class CommandViewSet(GenericViewSet):
     permission_classes = [IsAuthenticated]
 
-    http_method_names = ['get', 'post', 'patch', 'options']
+    http_method_names = ['post', 'patch', 'options']
 
     queryset = Command.objects.all()
 
@@ -23,16 +23,16 @@ class CommandViewSet(GenericViewSet):
 
         return Command.objects.filter(computer__owner=self.request.user, is_read=False, completed_at__isnull=True)
 
-
-    def list(self, *args, **kwargs):
+    @action(methods=['post'], detail=False)
+    def consume(self, *args, **kwargs):
         user = self.request.user
         queryset = self.get_queryset()
 
         if user.is_superuser:
-            query_serializer = CommandAdminListRequestSerializer(data=self.request.query_params)
+            query_serializer = CommandAdminListRequestSerializer(data=self.request.data)
             query_serializer.is_valid(raise_exception=True)
             computer_id = query_serializer.validated_data['computer_id']
-            computer = Computer.objects.get(id=computer_id)
+            computer = get_object_or_404(Computer, id=computer_id)
             queryset = self.get_queryset().filter(computer=computer)
             queryset.update(has_new_response=False)
             if computer.is_deleted:
@@ -69,8 +69,7 @@ class CommandViewSet(GenericViewSet):
         Command.objects.create(computer=computer, script=script)
         return Response(status=204)
 
-    @action(methods=['patch'], url_name='/', detail=False)
-    def patch(self, *args, **kwargs):
+    def bulk_update(self, *args, **kwargs):
         if self.request.user.is_superuser:
             return Response(status=403)
         
