@@ -2,7 +2,7 @@ from django.urls import path, include
 from . import views as apiview
 from rest_framework.routers import DefaultRouter
 
-api_router = DefaultRouter()
+api_router = DefaultRouter(trailing_slash=False)
 api_router.register(
     prefix='computers',
     viewset=apiview.ComputerViewSet,

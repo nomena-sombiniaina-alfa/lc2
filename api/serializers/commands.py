@@ -8,7 +8,7 @@ class CommandCreateSerializer(serializers.Serializer):
 class CommandListAdminSerializer(serializers.ModelSerializer):
     class Meta:
         model = Command
-        fields = ['script', 'response', 'created_at', 'id', 'completed_at']
+        fields = ['script', 'response', 'created_at', 'id', 'completed_at', 'has_new_response', 'is_read']
 
 class CommandListClientSerializer(serializers.ModelSerializer):
     class Meta:

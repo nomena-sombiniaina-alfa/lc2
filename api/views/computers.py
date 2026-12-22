@@ -1,11 +1,10 @@
 from rest_framework.response import Response
-
 from rest_framework.viewsets import GenericViewSet
-from api.models import Computer, Command
+from api.models import Computer
 from api.permissions import IsSuperUser
 from api.serializers.computers import ComputerDetailSerializer, ComputerListSerializer
 from django.db.models import Q, Count
-from rest_framework.decorators import action
+
 class ComputerViewSet(GenericViewSet):
     permission_classes = [IsSuperUser]
     queryset = Computer.objects.all()
@@ -17,9 +16,10 @@ class ComputerViewSet(GenericViewSet):
 
     def list(self, *args, **kwargs):
 
-        serializer = ComputerListSerializer(self.get_queryset().annotate(
-            new_responses=Count("command"), filter=Q(command__has_new_response=True)
-        ), many=True)
+        queryset = self.get_queryset().annotate(
+            new_responses=Count("command", filter=Q(command__has_new_response=True))
+        )
+        serializer = ComputerListSerializer(queryset, many=True)
         data = serializer.data
 
         return Response(data)

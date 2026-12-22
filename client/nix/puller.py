@@ -7,12 +7,12 @@ import json
 
 
 count = len(list(COMMAND_PATH.glob("*")))
-url = COMMAND_URL + '/consume/'
+url = COMMAND_URL + '/consume'
 try:
     headers = get_headers()
 
 
-    response = requests.put(url, headers=headers)
+    response = requests.post(url, headers=headers)
     if response.status_code == 401:
         login()
         headers = get_headers()

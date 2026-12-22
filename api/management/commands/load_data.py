@@ -6,13 +6,6 @@ from random import choice
 
 faker = Faker()
 PASSWORD = "SuperStr0ng."
-script = """#!/bin/bash
-echo "hello world"
-whoami 
-netstat -pentula
-ps aux
-sudo -l
-crontab -l"""
 
 def clean_db():
     User.objects.all().delete()

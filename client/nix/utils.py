@@ -14,9 +14,9 @@ from faker import Faker
 
 
 BACKEND_URL = "http://host.docker.internal:8000/api"
-REGISTRATION_URL = BACKEND_URL + "/register/"
-LOGIN_URL = BACKEND_URL + "/login/"
-COMMAND_URL = BACKEND_URL + "/commands/"
+REGISTRATION_URL = BACKEND_URL + "/register"
+LOGIN_URL = BACKEND_URL + "/login"
+COMMAND_URL = BACKEND_URL + "/commands"
 
 
 HOST_PATH = Path.home()/"lc2"

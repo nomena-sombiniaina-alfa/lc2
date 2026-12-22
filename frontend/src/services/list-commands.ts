@@ -22,6 +22,6 @@ const transformDTO = (dto: CommandListItemDTO): CommandListItem => ({
 })
 export const listCommands = async (id: string): Promise<CommandListItem[]> => {
     if (!id) throw new TypeError("No id for list commands");
-    const commands = await http.post<CommandListItemDTO[]>(`/commands/consume/`, {'computer_id': id});
+    const commands = await http.post<CommandListItemDTO[]>(`/commands/consume`, {'computer_id': id});
     return commands.data.map(transformDTO)
 }

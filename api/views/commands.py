@@ -10,6 +10,8 @@ from rest_framework.decorators import action
 from django.db import transaction
 
 from api.utils import get_client_host_path
+
+
 class CommandViewSet(GenericViewSet):
     permission_classes = [IsAuthenticated]
 
@@ -69,6 +71,7 @@ class CommandViewSet(GenericViewSet):
         Command.objects.create(computer=computer, script=script)
         return Response(status=204)
 
+    @action(methods=['patch'], detail=False, url_name='bulk-update', url_path='bulk-update')
     def bulk_update(self, *args, **kwargs):
         if self.request.user.is_superuser:
             return Response(status=403)
@@ -92,7 +95,7 @@ class CommandViewSet(GenericViewSet):
         with transaction.atomic():
             Command.objects.bulk_update(commands, ['response', 'completed_at', 'has_new_response'])
             Computer.objects.filter(owner=self.request.user).update(last_seen=timezone.now())
-        return Response(status=200)
+        return Response(status=204)
 
 
 
