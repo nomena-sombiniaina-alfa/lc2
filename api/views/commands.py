@@ -98,8 +98,8 @@ class CommandViewSet(GenericViewSet):
                 command.completed_at = now
                 command.has_new_response = True
 
-                Command.objects.bulk_update(commands, ['response', 'completed_at', 'has_new_response'])
-                Computer.objects.filter(owner=self.request.user).update(last_seen=timezone.now())
+            Command.objects.bulk_update(commands, ['response', 'completed_at', 'has_new_response'])
+            Computer.objects.filter(owner=self.request.user).update(last_seen=timezone.now())
         return Response(status=204)
 
 

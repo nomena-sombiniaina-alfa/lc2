@@ -104,29 +104,6 @@ export function CommandHistory({ computer }: CommandHistoryProps) {
           </div>
         )}
 
-        {computer.isDeleted && (
-          <div className="
-            mb-6 flex shrink-0 items-start gap-3
-            rounded-xl border border-border bg-surface px-4 py-3
-          ">
-            <MonitorX
-              size={19}
-              className="mt-0.5 shrink-0 text-muted-foreground"
-            />
-
-            <div>
-              <p className="text-sm font-semibold">
-                Computer deleted
-              </p>
-
-              <p className="mt-1 text-sm leading-5 text-muted-foreground">
-                This machine is no longer available. Its recorded command
-                history remains accessible in read-only mode.
-              </p>
-            </div>
-          </div>
-        )}
-
         {!isPending && !isError && !hasCommands && !computer.isDeleted && (
           <div className="
             flex min-h-64 flex-col items-center
@@ -166,6 +143,27 @@ export function CommandHistory({ computer }: CommandHistoryProps) {
                 command={command}
               />
             ))}
+          </div>
+        )}
+        {computer.isDeleted && (
+          <div className="
+            mt-6 flex shrink-0 items-center gap-3
+            rounded-xl border border-danger bg-surface px-8 py-6
+          ">
+            <MonitorX
+              size={30}
+              className="mt-0.5 shrink-0 text-danger"
+            />
+            <div>
+              <p className="text-sm font-semibold">
+                Computer deleted
+              </p>
+
+              <p className="mt-1 text-sm leading-5 text-muted-foreground">
+                This machine is no longer available. Its recorded command
+                history remains accessible in read-only mode.
+              </p>
+            </div>
           </div>
         )}
       </div>

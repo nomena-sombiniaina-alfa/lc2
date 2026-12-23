@@ -55,16 +55,6 @@ export function ComputerDetailPage() {
 
   if (!computer) return null
 
-  const handleDelete = () => {
-    const confirmed = window.confirm(
-      `Delete ${computer.hostname}? Its command history will remain available.`,
-    )
-
-    if (confirmed) {
-      deleteMutation.mutate()
-    }
-  }
-
   return (
     <div className="
       flex h-full min-h-0 min-w-0 w-full
@@ -81,7 +71,7 @@ export function ComputerDetailPage() {
           <ComputerHeader
             computer={computer}
             isDeleting={deleteMutation.isPending}
-            onDelete={handleDelete}
+            onDelete={() => deleteMutation.mutate()}
           />
         </div>
 

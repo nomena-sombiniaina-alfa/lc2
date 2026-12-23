@@ -89,7 +89,7 @@ export function ComputerDetails({ computer }: ComputerDetailsProps) {
 
   return (
     <section className="shrink-0 border-b border-border bg-surface px-4 py-3 sm:px-6">
-      <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3 xl:grid-cols-4">
+      <dl className="mx-auto grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3 xl:grid-cols-4">
         {details.map(detail => (
           <DetailItem key={detail.label} {...detail} />
         ))}
