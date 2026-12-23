@@ -16,8 +16,6 @@ class CommandViewSet(GenericViewSet):
 
     http_method_names = ['post', 'patch', 'options']
 
-    queryset = Command.objects.all()
-
     def get_queryset(self):
         if self.request.user.is_superuser:
             return Command.objects.filter(is_deletion_script=False).order_by('created_at')

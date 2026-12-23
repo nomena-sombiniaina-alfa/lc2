@@ -94,9 +94,7 @@ function ExpandableCode({ content }: ExpandableCodeProps) {
 }
 
 export function CommandItem({ command }: CommandItemProps) {
-  const hasResponse =
-    command.response !== null && command.response !== undefined
-
+  const isCompleted = command.completedAt!=='-'
   return (
     <article className="space-y-3">
       {/* Command */}
@@ -111,18 +109,18 @@ export function CommandItem({ command }: CommandItemProps) {
 
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                hasResponse
+                isCompleted
                   ? 'bg-success/10 text-success'
                   : 'bg-warning/10 text-warning'
               }`}
             >
-              {hasResponse ? (
+              {isCompleted ? (
                 <CheckCircle2 size={11} />
               ) : (
                 <Clock3 size={11} />
               )}
 
-              {hasResponse ? 'Completed' : 'Waiting'}
+              {isCompleted ? 'Completed' : 'Waiting'}
             </span>
           </div>
 
@@ -139,7 +137,7 @@ export function CommandItem({ command }: CommandItemProps) {
       </section>
 
       {/* Response */}
-      {hasResponse && (
+      {!!command.response && (
         <div className="ml-4 flex gap-3 sm:ml-8">
           <div className="mt-3 shrink-0 text-muted-foreground">
             <CornerDownRight size={16} />
@@ -151,7 +149,7 @@ export function CommandItem({ command }: CommandItemProps) {
                 Response
               </span>
 
-              {command.completedAt && (
+              {command?.completedAt && (
                 <time
                   dateTime={command.completedAt}
                   className="text-xs text-muted-foreground"

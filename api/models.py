@@ -2,6 +2,10 @@ from django.db import models
 from uuid import uuid4
 from django.contrib.auth.models import User
 
+class PlateformChoice(models.TextChoices):
+    NT = ("nt", "nt")
+    POSIX = ("posix", "posix")
+    
 class Computer(models.Model):
     id = models.UUIDField(default=uuid4, editable=False, primary_key=True)
     last_seen = models.DateTimeField(auto_now=True)
@@ -18,6 +22,8 @@ class Computer(models.Model):
     architecture = models.CharField(max_length=50)
     
     is_deleted = models.BooleanField(default=False)
+
+    plateform = models.CharField(choices=PlateformChoice, max_length=10, null=True)
 
 
 class Command(models.Model):

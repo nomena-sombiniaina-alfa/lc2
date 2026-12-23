@@ -7,7 +7,8 @@ from django.db.models import Q, Count
 
 class ComputerViewSet(GenericViewSet):
     permission_classes = [IsSuperUser]
-    queryset = Computer.objects.all()
+    def get_queryset(self):
+        return Computer.objects.all()
 
     def retrieve(self, *args, **kwargs):
         computer = self.get_object()

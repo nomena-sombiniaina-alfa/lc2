@@ -10,5 +10,5 @@ RUN python3 -m venv /opt/venv
 
 ENV PATH="/opt/venv/bin:$PATH"
 
-RUN pip --no-cache-dir install requests Faker pexpect pycryptodome
+RUN pip --no-cache-dir install requests Faker pycryptodome
 CMD ['cron', '-f']

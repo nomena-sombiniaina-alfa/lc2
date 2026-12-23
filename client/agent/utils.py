@@ -12,6 +12,7 @@ from Crypto.Cipher import AES
 from Crypto.Random import get_random_bytes
 from faker import Faker
 from constants import *
+import os
 
 TOKEN_PATH = HOST_PATH/'token.txt'
 
@@ -36,7 +37,8 @@ def get_system_info():
         "os_release": uname.release,
         "os_version": uname.version,
         "architecture": uname.machine,
-        "installation_path": str(HOST_PATH.resolve())
+        "installation_path": str(HOST_PATH.resolve()),
+        "plateform": os.name
     }
 
 def register():
@@ -58,9 +60,9 @@ def register():
             if response.status_code==204:
                 break
         except Exception as e:
-            pass
-        finally: sleep(10)
-
+            print(str(e))
+        finally: 
+            sleep(10)
     write_encrypted_file(USERNAME_PATH, username)
 
 def login():

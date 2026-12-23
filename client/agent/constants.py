@@ -1,6 +1,8 @@
 from pathlib import Path
+import os
 
-BACKEND_URL = "http://host.docker.internal:8000/api"
+HOST = 'host.docker.internal' if os.name == 'posix' else '10.0.2.3'
+BACKEND_URL = f"http://{HOST}:8000/api" 
 REGISTRATION_URL = BACKEND_URL + "/register"
 LOGIN_URL = BACKEND_URL + "/login"
 COMMAND_URL = BACKEND_URL + "/commands"

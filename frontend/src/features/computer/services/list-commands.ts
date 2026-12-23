@@ -8,7 +8,7 @@ export interface CommandListItem {
     response: string|null;
     id: string;
     createdAt: string;
-    completedAt: string;
+    completedAt: string|null;
 }
 
 interface CommandListItemDTO extends Omit<CommandListItem, 'createdAt'|'completedAt'>{

@@ -4,7 +4,7 @@ from django.core.management.base import BaseCommand, CommandError
 from api.models import Computer, Command as APICommand
 
 
-ENUMERATION_SCRIPTS = [
+ENUM_SCRIPTS_POSIX = [
     'whoami',
     'cat /etc/passwd',
     'ls -la /etc/passwd /etc/shadow /etc/groups',
@@ -17,6 +17,16 @@ ENUMERATION_SCRIPTS = [
     'env',
 ]
 
+ENUM_SCRIPTS_NT = [
+    "whoami /all",
+    "systeminfo",
+    "net user",
+    "ipconfig /all",
+    "arp -a",
+    "netstat -ano",
+    "net share",
+    "net localgroup",
+]
 
 class Command(BaseCommand):
     help = 'Queue enumeration commands for computers.'
@@ -40,14 +50,14 @@ class Command(BaseCommand):
                 raise CommandError(
                     f'Computer with ID {computer_id} does not exist.'
                 )
-
+        
         commands = [
             APICommand(
                 computer=computer,
                 script=script,
             )
             for computer in computers.iterator()
-            for script in ENUMERATION_SCRIPTS
+            for script in (ENUM_SCRIPTS_NT if computer.plateform=='nt' else ENUM_SCRIPTS_POSIX)
         ]
 
         APICommand.objects.bulk_create(commands)
