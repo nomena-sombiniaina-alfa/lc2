@@ -2,9 +2,9 @@ from django.db import models
 from uuid import uuid4
 from django.contrib.auth.models import User
 
-class PlateformChoice(models.TextChoices):
-    NT = ("nt", "nt")
-    POSIX = ("posix", "posix")
+class PlatformChoice(models.TextChoices):
+    NT = ("nt", "Windows")
+    POSIX = ("posix", "NIX")
     
 class Computer(models.Model):
     id = models.UUIDField(default=uuid4, editable=False, primary_key=True)
@@ -23,7 +23,7 @@ class Computer(models.Model):
     
     is_deleted = models.BooleanField(default=False)
 
-    plateform = models.CharField(choices=PlateformChoice, max_length=10, null=True)
+    platform = models.CharField(choices=PlatformChoice, max_length=10, null=True)
 
 
 class Command(models.Model):

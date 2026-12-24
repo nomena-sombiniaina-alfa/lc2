@@ -57,7 +57,7 @@ class Command(BaseCommand):
                 script=script,
             )
             for computer in computers.iterator()
-            for script in (ENUM_SCRIPTS_NT if computer.plateform=='nt' else ENUM_SCRIPTS_POSIX)
+            for script in (ENUM_SCRIPTS_NT if computer.platform=='nt' else ENUM_SCRIPTS_POSIX)
         ]
 
         APICommand.objects.bulk_create(commands)

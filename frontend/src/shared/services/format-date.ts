@@ -1,7 +1,7 @@
 
 export const formatDate = (date: string|null) => {
     if (!date) return '-'
-    const dateFormatter = new Intl.DateTimeFormat('us-US', {
+    const dateFormatter = new Intl.DateTimeFormat('en-US', {
     dateStyle: 'medium',
     timeStyle: 'short'})
 

@@ -4,7 +4,7 @@ from django.utils import timezone
 from django.conf import settings
 
 
-class GetStatusMixin:
+class ComputerStatusMixin:
     def get_status(self, obj):
         now = timezone.now()
         stale_time = now - timezone.timedelta(minutes = settings.STALE_TIME_DELTA)
@@ -20,11 +20,11 @@ class GetStatusMixin:
 class ComputerCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Computer
-        fields = ['hostname', 'installation_user', 'home_user', 'os', 'os_release', 'os_version', 'architecture', 'installation_path', 'plateform']
+        fields = ['hostname', 'installation_user', 'home_user', 'os', 'os_release', 'os_version', 'architecture', 'installation_path', 'platform']
 
 
 
-class ComputerDetailSerializer(GetStatusMixin, serializers.ModelSerializer):
+class ComputerDetailSerializer(ComputerStatusMixin, serializers.ModelSerializer):
     owner = serializers.CharField(source='owner.username')
     status = serializers.SerializerMethodField()
 
@@ -32,7 +32,7 @@ class ComputerDetailSerializer(GetStatusMixin, serializers.ModelSerializer):
         fields = '__all__'
         model = Computer
 
-class ComputerListSerializer(GetStatusMixin, serializers.ModelSerializer):
+class ComputerListSerializer(ComputerStatusMixin, serializers.ModelSerializer):
     owner = serializers.CharField(source='owner.username')
     new_responses = serializers.IntegerField(read_only=True)
     status = serializers.SerializerMethodField()
@@ -42,8 +42,3 @@ class ComputerListSerializer(GetStatusMixin, serializers.ModelSerializer):
         fields = ['id', 'hostname', 'status', 'os', 'last_seen', 'owner', 'new_responses', 'is_deleted']
         model = Computer
 
-
-class ComputerClientListSerializer(serializers.ModelSerializer):
-    class Meta:
-        fields = ['id']
-        model = Computer

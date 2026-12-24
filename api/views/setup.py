@@ -4,11 +4,12 @@ from rest_framework.response import Response
 from django.http import HttpResponse
 
 from rest_framework.viewsets import GenericViewSet
-
+from rest_framework.permissions import AllowAny
 from api.utils import get_client_host_path
 
 target_dir = settings.CLIENT_DIR/'agent'
 class SetupViewSet(GenericViewSet):
+    permission_classes = [AllowAny]
 
     def list(self, *args, **kwargs):
         if self.request.user.is_authenticated:

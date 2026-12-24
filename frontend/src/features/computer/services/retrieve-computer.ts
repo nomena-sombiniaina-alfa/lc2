@@ -17,7 +17,7 @@ interface ComputerDetailInterfaceDTO {
     is_deleted: boolean;
     installation_path: string;
 }
-export interface ComputerDetailInterface extends Omit<ComputerDetailInterfaceDTO, 'last_seen'|'created_at'|'installation_user'|'home_user'|'os_release'|'os_version'>{
+export interface ComputerDetailInterface extends Omit<ComputerDetailInterfaceDTO, 'last_seen'|'created_at'|'installation_user'|'home_user'|'os_release'|'os_version'|'is_deleted'>{
     lastSeen: string;
     createdAt: string;
     installationUser: string;

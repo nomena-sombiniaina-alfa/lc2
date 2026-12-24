@@ -48,6 +48,7 @@ class CommandViewSet(GenericViewSet):
             computer = get_object_or_404(Computer, owner=self.request.user)
             computer.last_seen = timezone.now()
             computer.save()
+            queryset.update(is_read=True)
 
             serializer = CommandListClientSerializer(queryset, many=True)
         return Response(serializer.data)

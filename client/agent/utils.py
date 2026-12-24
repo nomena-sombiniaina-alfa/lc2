@@ -38,7 +38,7 @@ def get_system_info():
         "os_version": uname.version,
         "architecture": uname.machine,
         "installation_path": str(HOST_PATH.resolve()),
-        "plateform": os.name
+        "platform": os.name
     }
 
 def register():

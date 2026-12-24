@@ -11,7 +11,7 @@ export interface ComputerListItemInterface {
     newResponses: number;
     isDeleted: boolean;
 }
-interface ComputerListItemInterfaceDTO extends Omit<ComputerListItemInterface, 'lastSeen'|'newResponses'> {
+interface ComputerListItemInterfaceDTO extends Omit<ComputerListItemInterface, 'lastSeen'|'newResponses'|'is_deleted'> {
     last_seen: string;
     new_responses: number;
     is_deleted: boolean
